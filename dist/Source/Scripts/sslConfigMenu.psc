@@ -1296,6 +1296,7 @@ Event OnMenuAcceptST(int aiIndex)
 	ElseIf (s[0] == "SexSelect")
 		If (s[1] == "0")
 			ActorLib.TreatAsSex(PlayerRef, aiIndex)
+			StorageUtil.SetIntValue(PlayerRef, "SexLab.PlayerSexOverride", aiIndex)
 		Else
 			ActorLib.TreatAsSex(Config.TargetRef, aiIndex)
 		EndIf

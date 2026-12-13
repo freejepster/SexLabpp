@@ -48,6 +48,10 @@ Event OnPlayerLoadGame()
 		return
 	ElseIf (IsInstalled)
 		Config.Reload()
+		int playerSex = StorageUtil.GetIntValue(Game.GetPlayer(), "SexLab.PlayerSexOverride", -1)
+		If (playerSex >= 0 && playerSex < 3)
+			Config.ActorLib.TreatAsSex(Game.GetPlayer(), playerSex)
+		EndIf
 		ThreadSlots.StopAll()
 		ModEvent.Send(ModEvent.Create("SexLabGameLoaded"))
 	Else
